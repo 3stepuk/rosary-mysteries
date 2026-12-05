@@ -83,4 +83,8 @@ details .body p{margin:.4rem 0}
 .promises li:before{counter-increment:p;content:counter(p);position:absolute;left:0;top:.85rem;width:1.8rem;height:1.8rem;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 .75rem/1 Cinzel,Georgia,serif;color:var(--gold)}
 .footer{border-top:1px solid var(--line);margin-top:2.4rem;padding-top:1.2rem;font-size:.82rem;color:var(--muted)}
 .note{font-size:.85rem;color:var(--muted);font-style:italic}
+.promises-band{border:1px solid var(--gold);border-radius:.6rem;padding:1.4rem 1.2rem;margin:0 0 2rem;text-align:center;background:rgba(197,160,89,.06)}
+.promises-band .eyebrow{margin:0 0 .3rem}
+.promises-band h2{font-size:1.5rem;margin:0 0 .5rem}
+.promises-band p{color:var(--muted);font-size:.95rem;margin:0 auto 1rem;max-width:30rem}
 @media (prefers-reduced-motion:reduce){.bead{transition:none}html{scroll-behavior:auto}}

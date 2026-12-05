@@ -194,6 +194,13 @@ def index_page():
 </div>
 </section>
 
+<section class="promises-band">
+<p class="eyebrow">The Rosary</p>
+<h2>The Fifteen Promises</h2>
+<p>What Our Lady is said to have promised to those who pray the Rosary devoutly &mdash; the graces, the protection, and the peace.</p>
+<a class="btn primary" href="promises.html">Read the Fifteen Promises</a>
+</section>
+
 <section id="pray">
 <h2 class="section">How to pray</h2>
 <p class="section-sub">The shape of the Rosary, so you always know what comes next.</p>
@@ -211,11 +218,10 @@ def index_page():
 </section>
 
 <section>
-<h2 class="section">The prayers &amp; the promises</h2>
-<p class="section-sub">All the words you need, and the traditional Fifteen Promises.</p>
+<h2 class="section">The prayers</h2>
+<p class="section-sub">All the words you need, in the order you meet them.</p>
 <div class="actions" style="justify-content:flex-start">
 <a class="btn" href="prayers.html">The Prayers</a>
-<a class="btn" href="promises.html">The Fifteen Promises</a>
 </div>
 </section>
 """
