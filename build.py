@@ -146,9 +146,10 @@ def mystery_page(s, i, m):
 
 <section class="decade" aria-labelledby="dh">
 <h2 id="dh" class="eyebrow" style="margin-top:0">This decade</h2>
-<p class="dstep"><b>Our Father</b></p>
+<div class="prayer-text"><strong>The Our Father</strong>{esc(OUR_FATHER)}</div>
 <div class="beads" id="beads" role="group" aria-label="Ten Hail Marys — tap a bead to count"></div>
 <p class="dstep"><b>Ten Hail Marys</b> <span class="muted">&mdash; one for each bead, holding the mystery in mind.</span></p>
+<div class="prayer-text"><strong>The Hail Mary</strong>{esc(HAIL_MARY)}</div>
 <div class="prayer-text"><strong>The Glory Be</strong>{esc(GLORY)}</div>
 <div class="prayer-text"><strong>The Fatima Prayer</strong>{esc(FATIMA)}</div>
 <p class="note">Pray at your own pace, with your beads in your hands. Tap a bead as you go &mdash; or simply continue when you have finished the ten.</p>
