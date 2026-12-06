@@ -215,13 +215,13 @@ def index_page():
 <span class="days">{esc(s['days'])}</span>
 </a>""")
     page = head("The Mysteries of the Rosary",
-                "A guided meditation through the twenty mysteries of the Rosary — sacred art, Scripture, and the prayers, one decade at a time.", "")
+                "Fifteen traditional mysteries of Christ and Our Lady, expanded to twenty with the Luminous Mysteries — sacred art, Scripture, and the prayers.", "")
     page += topbar("", hub=True)
     page += f"""
 <section class="hero">
 <p class="eyebrow">The Holy Rosary</p>
 <h1>The Mysteries</h1>
-<p>Twenty scenes from the life of Christ, with sacred art, Scripture, and the prayers &mdash; one decade at a time.</p>
+<p>Fifteen traditional mysteries of Christ and Our Lady &mdash; expanded to twenty with the Luminous Mysteries &mdash; with sacred art, Scripture, and the prayers, one decade at a time.</p>
 <div class="actions">
 <a class="btn primary" id="todayBtn" href="mysteries/annunciation.html">Begin the Rosary</a>
 <a class="btn" href="#sets">The Four Sets</a>
@@ -238,6 +238,7 @@ def index_page():
 <h2 class="section">How to pray</h2>
 <p class="section-sub">The Rosary opens with the Creed and three Hail Marys for faith, hope and charity, then five decades of ten, each with the Glory Be and the Fatima prayer. The full words and the order are on the Prayers page.</p>
 <div class="actions" style="justify-content:flex-start">
+<a class="btn" id="openBtn" href="mysteries/annunciation.html">Begin with the opening prayers</a>
 <a class="btn" href="prayers.html">The Prayers</a>
 <a class="btn" href="history.html">Where it comes from</a>
 </div>

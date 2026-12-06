@@ -16,6 +16,8 @@
     var key = map[new Date().getDay()];
     btn.setAttribute('href', 'mysteries/' + slug[key] + '.html');
     btn.textContent = "Today's mysteries: the " + name[key];
+    var openBtn = document.getElementById('openBtn');
+    if (openBtn) openBtn.setAttribute('href', 'mysteries/' + slug[key] + '.html');
   }
 
   // Keyboard navigation between mysteries
