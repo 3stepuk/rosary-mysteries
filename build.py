@@ -97,7 +97,7 @@ def order_block():
     return """<div class="order">
 <h2>How to pray the Rosary</h2>
 <ol>
-<li><b>Opening:</b> Sign of the Cross &middot; Apostles&rsquo; Creed &middot; Our Father &middot; three Hail Marys &middot; Glory Be.</li>
+<li><b>Opening:</b> Sign of the Cross &middot; Apostles&rsquo; Creed &middot; Our Father &middot; three Hail Marys (for faith, hope and charity) &middot; Glory Be.</li>
 <li><b>Each decade:</b> announce the mystery &middot; Our Father &middot; ten Hail Marys (meditating on the mystery) &middot; <b>Glory Be</b> &middot; the <b>Fatima prayer</b>.</li>
 <li><b>Closing:</b> Hail Holy Queen &middot; the closing prayer &middot; Sign of the Cross.</li>
 </ol>
@@ -139,7 +139,7 @@ def mystery_page(s, i, m):
 <details id="opening"{open_attr}>
 <summary>Opening prayers &amp; the Creed</summary>
 <div class="body">
-<p><b>The order.</b> Sign of the Cross &middot; Apostles&rsquo; Creed &middot; Our Father &middot; three Hail Marys &middot; Glory Be. Then, for each decade: Our Father &middot; ten Hail Marys &middot; Glory Be &middot; the Fatima prayer. Close with the Hail Holy Queen.</p>
+<p><b>The order.</b> Sign of the Cross &middot; Apostles&rsquo; Creed &middot; Our Father &middot; three Hail Marys (for faith, hope and charity) &middot; Glory Be. Then, for each decade: Our Father &middot; ten Hail Marys &middot; Glory Be &middot; the Fatima prayer. Close with the Hail Holy Queen.</p>
 <p><b>The Apostles&rsquo; Creed.</b> {esc(CREED)}</p>
 </div>
 </details>
