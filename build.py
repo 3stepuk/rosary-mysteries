@@ -209,10 +209,13 @@ def index_page():
     cards = []
     for s in sets:
         f = first[s["key"]]
-        cards.append(f"""<a class="card" href="mysteries/{f}.html">
+        d15 = s.get("days_traditional") or s.get("days", "")
+        d20 = s.get("days", "")
+        lum = ' data-luminous' if s["key"] == "luminous" else ''
+        cards.append(f"""<a class="card" href="mysteries/{f}.html" data-days-15="{esc(d15)}" data-days-20="{esc(d20)}"{lum}>
 <h3>{s['label']}</h3>
 <p>{esc(s['description'])}</p>
-<span class="days">{esc(s['days'])}</span>
+<span class="days">{esc(d15)}</span>
 </a>""")
     page = head("The Mysteries of the Rosary",
                 "Fifteen traditional mysteries of Christ and Our Lady, expanded to twenty with the Luminous Mysteries — sacred art, Scripture, and the prayers.", "")
@@ -231,6 +234,10 @@ def index_page():
 <section id="sets">
 <h2 class="section">The four sets</h2>
 <p class="section-sub">Five mysteries in each. The Luminous were added by Pope John Paul II in 2002 and are a proposal, not an obligation.</p>
+<div class="cycle-toggle" role="group" aria-label="Mystery cycle">
+<button type="button" id="cycle15" class="active">Traditional (15)</button>
+<button type="button" id="cycle20">With Luminous (20)</button>
+</div>
 <div class="grid">{''.join(cards)}</div>
 </section>
 

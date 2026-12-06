@@ -110,3 +110,9 @@ details .body p{margin:.4rem 0}
 .history h2{color:var(--gold);font-size:1.15rem;margin:1.5rem 0 .35rem}
 .history p{margin:0 0 .65rem}
 @media print{.pager{display:none}.page-mystery{padding-bottom:0}}
+
+/* cycle toggle + dimmed Luminous card */
+.cycle-toggle{display:flex;gap:.4rem;margin:0 0 1rem}
+.cycle-toggle button{flex:1;min-height:2.6rem;padding:.4rem .6rem;border:1px solid var(--line);border-radius:.4rem;background:transparent;color:var(--muted);font:600 .7rem/1.2 Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.cycle-toggle button.active{border-color:var(--gold);color:var(--gold)}
+.card.dim{opacity:.55}
