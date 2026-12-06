@@ -1,4 +1,4 @@
-const CACHE = "rosary-202612061309";
+const CACHE = "rosary-202612061311";
 const FILES = [
   "./",
   "./index.html",
@@ -9,6 +9,11 @@ const FILES = [
   "./assets/app.js",
   "./assets/guide.js",
   "./assets/icon.svg",
+  "./assets/fonts/cinzel-400.woff2",
+  "./assets/fonts/cinzel-600.woff2",
+  "./assets/fonts/lora-400.woff2",
+  "./assets/fonts/lora-600.woff2",
+  "./assets/fonts/lora-400-italic.woff2",
   "./manifest.webmanifest",
   "./mysteries/annunciation.html",
   "./images/mysteries/annunciation.jpg",

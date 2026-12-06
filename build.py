@@ -30,8 +30,9 @@ HAIL_HOLY_QUEEN = ("Hail, Holy Queen, Mother of Mercy, our life, our sweetness, 
                    "we cry, poor banished children of Eve. To thee do we send up our sighs, mourning and "
                    "weeping in this valley of tears. Turn then, most gracious advocate, thine eyes of "
                    "mercy toward us, and after this our exile, show unto us the blessed fruit of thy womb, "
-                   "Jesus. O clement, O loving, O sweet Virgin Mary. Pray for us, O Holy Mother of God, "
-                   "that we may be made worthy of the promises of Christ. Amen.")
+                   "Jesus. O clement, O loving, O sweet Virgin Mary.")
+HHR_V = "Pray for us, O holy Mother of God."
+HHR_R = "That we may be made worthy of the promises of Christ."
 CLOSING = ("Let us pray. O God, whose only-begotten Son, by his life, death, and resurrection, has "
            "purchased for us the rewards of eternal life; grant, we beseech thee, that, meditating upon "
            "these mysteries of the Most Holy Rosary of the Blessed Virgin Mary, we may imitate what they "
@@ -72,9 +73,6 @@ def head(title, desc, up="", body_class=""):
 <link rel="manifest" href="{up}manifest.webmanifest">
 <link rel="icon" href="{up}assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{up}assets/icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
 <body data-sw="{up}sw.js" class="{body_class}">
@@ -136,6 +134,7 @@ def closing_block(up):
     return f"""<section class="closing" id="closing">
 <h2 class="eyebrow">Closing prayers</h2>
 <div class="prayer-text"><strong>The Hail Holy Queen</strong>{esc(HAIL_HOLY_QUEEN)}</div>
+<p class="versicle"><span class="v">V.</span> {HHR_V} <span class="v">R.</span> {HHR_R}</p>
 <div class="prayer-text"><strong>The Closing Prayer</strong>{esc(CLOSING)}</div>
 <p class="note">Then the Sign of the Cross.</p>
 <div class="actions" style="justify-content:flex-start;margin-top:1rem"><a class="btn" href="{up}index.html#sets">Back to the four sets</a></div>
@@ -166,11 +165,14 @@ def mystery_page(s, i, m):
                 up, body_class="page-mystery")
     page += topbar(up) + tabs(up, s["key"])
     page += f"""
+<div class="mystery-layout">
+<div class="mystery-art">
 <figure>
 <div class="stage"><img src="{up}images/mysteries/{slug}.jpg" alt="{esc(c['artist'] + ', ' + c['work'])}" width="{m['dimensions']['w']}" height="{m['dimensions']['h']}" loading="eager"></div>
 <figcaption class="credit">{esc(c['artist'])}, <em>{esc(c['work'])}</em>, {esc(c['date'])}. Public domain. <a href="{c['source']}">Source</a></figcaption>
 </figure>
-
+</div>
+<div class="mystery-body">
 <p class="eyebrow">{s['label']} Mysteries &middot; {i + 1} of {len(s['mysteries'])}</p>
 <h1>{esc(m['title'])}</h1>
 <p class="meta"><span><b>Fruit</b>{esc(m['fruit'])}</span></p>
@@ -194,6 +196,8 @@ def mystery_page(s, i, m):
 </div>
 </section>
 {closing_block(up) if last else ""}
+</div>
+</div>
 <nav class="pager" aria-label="Move between mysteries">
 <a id="pagerPrev" href="{prev_href}"><small>{prev_small}</small><span>{esc(prev_lbl)}</span></a>
 <a id="pagerNext" href="{next_href}"><small>{next_small}</small><span>{esc(next_lbl)}</span></a>
@@ -276,9 +280,13 @@ def prayers_page():
         ("hail-holy-queen", "The Hail Holy Queen", HAIL_HOLY_QUEEN),
         ("closing", "The Closing Prayer", CLOSING),
     ]
-    blocks = "".join(
-        f'<div class="prayer-block" id="{a}"><h2>{esc(t)}</h2><p>{esc(x)}</p></div>' for a, t, x in items
-    )
+    blocks = ""
+    for a, t, x in items:
+        if a == "hail-holy-queen":
+            blocks += f'<div class="prayer-block" id="{a}"><h2>{esc(t)}</h2><p>{esc(x)}</p><p class="versicle"><span class="v">V.</span> {HHR_V} <span class="v">R.</span> {HHR_R}</p></div>'
+        else:
+            blocks += f'<div class="prayer-block" id="{a}"><h2>{esc(t)}</h2><p>{esc(x)}</p></div>'
+
     page = head("The Prayers \u00b7 The Rosary",
                 "The prayers of the Rosary, in the order you meet them.", "")
     page += topbar("")
@@ -358,6 +366,8 @@ def history_page():
 def write_pwa():
     files = ["./", "./index.html", "./prayers.html", "./promises.html", "./history.html",
              "./assets/style.css", "./assets/app.js", "./assets/guide.js", "./assets/icon.svg",
+             "./assets/fonts/cinzel-400.woff2", "./assets/fonts/cinzel-600.woff2",
+             "./assets/fonts/lora-400.woff2", "./assets/fonts/lora-600.woff2", "./assets/fonts/lora-400-italic.woff2",
              "./manifest.webmanifest"]
     for s in sets:
         for m in s["mysteries"]:

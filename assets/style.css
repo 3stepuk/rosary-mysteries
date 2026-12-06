@@ -116,3 +116,22 @@ details .body p{margin:.4rem 0}
 .cycle-toggle button{flex:1;min-height:2.6rem;padding:.4rem .6rem;border:1px solid var(--line);border-radius:.4rem;background:transparent;color:var(--muted);font:600 .7rem/1.2 Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .cycle-toggle button.active{border-color:var(--gold);color:var(--gold)}
 .card.dim{opacity:.55}
+
+/* self-hosted fonts (offline) */
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/cinzel-400.woff2') format('woff2')}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/cinzel-600.woff2') format('woff2')}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400;font-display:swap;src:url('fonts/lora-400-italic.woff2') format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/lora-400.woff2') format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/lora-600.woff2') format('woff2')}
+
+/* two-column desk layout */
+body.page-mystery .wrap{max-width:72rem}
+.mystery-layout{display:grid;gap:1.6rem}
+.mystery-body{min-width:0}
+.versicle{margin:.5rem 0 0;font-size:.95rem}
+.versicle .v{color:var(--gold);font:600 .72rem/1 Cinzel,Georgia,serif;letter-spacing:.1em}
+@media (min-width:900px){
+  .mystery-layout{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:start;gap:2rem}
+  .mystery-art{position:sticky;top:1rem}
+  .mystery-art .stage{height:min(72vh,36rem)}
+}
