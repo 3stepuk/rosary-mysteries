@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate the Rosary Mysteries static site from data/mysteries.json."""
-import json, pathlib, html
+import json, pathlib, html, datetime
 
 D = pathlib.Path(__file__).resolve().parent
 data = json.loads((D / "data" / "mysteries.json").read_text(encoding="utf-8"))
@@ -60,7 +60,7 @@ def esc(t):
     return html.escape(t, quote=False)
 
 
-def head(title, desc, up=""):
+def head(title, desc, up="", body_class=""):
     return f"""<!DOCTYPE html>
 <html lang="en-GB" data-theme="dark">
 <head>
@@ -68,16 +68,24 @@ def head(title, desc, up=""):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
+<meta name="theme-color" content="#11100f">
+<link rel="manifest" href="{up}manifest.webmanifest">
+<link rel="icon" href="{up}assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{up}assets/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
-<body>
+<body data-sw="{up}sw.js" class="{body_class}">
 """
 
 
-def topbar(up):
+def topbar(up, hub=False):
+    if hub:
+        return ('<div class="wrap">\n<div class="top">'
+                '<a href="#sets">The Four Sets</a>'
+                '<a href="prayers.html">Prayers</a></div>\n')
     return (f'<div class="wrap">\n<div class="top">'
             f'<a href="{up}index.html">&#8592; The Rosary</a>'
             f'<a href="{up}prayers.html">Prayers</a></div>\n')
@@ -106,24 +114,56 @@ def order_block():
 """
 
 
+def scripture_block(m):
+    txt = m.get("scripture_text", "")
+    return f"""<div class="scripture">
+<p class="scripture-ref">{esc(m['scripture'])} <span class="trans">Douay-Rheims</span></p>
+<p class="scripture-text">{esc(txt)}</p>
+</div>"""
+
+
+def opening_block():
+    return f"""<details class="opening" open>
+<summary>Opening prayers &amp; the Creed</summary>
+<div class="body">
+<p><b>The order.</b> Sign of the Cross &middot; Apostles&rsquo; Creed &middot; Our Father &middot; three Hail Marys (for faith, hope and charity) &middot; Glory Be. Then, for each decade: Our Father &middot; ten Hail Marys &middot; Glory Be &middot; the Fatima prayer.</p>
+<p><b>The Apostles&rsquo; Creed.</b> {esc(CREED)}</p>
+</div>
+</details>"""
+
+
+def closing_block(up):
+    return f"""<section class="closing" id="closing">
+<h2 class="eyebrow">Closing prayers</h2>
+<div class="prayer-text"><strong>The Hail Holy Queen</strong>{esc(HAIL_HOLY_QUEEN)}</div>
+<div class="prayer-text"><strong>The Closing Prayer</strong>{esc(CLOSING)}</div>
+<p class="note">Then the Sign of the Cross.</p>
+<div class="actions" style="justify-content:flex-start;margin-top:1rem"><a class="btn" href="{up}index.html#sets">Back to the four sets</a></div>
+</section>"""
+
+
+def decade_block(up, m, i, s):
+    pass
+
+
 def mystery_page(s, i, m):
     up = "../"
     slug = m["slug"]
+    last = (i == len(s["mysteries"]) - 1)
     prev_m = s["mysteries"][i - 1] if i > 0 else None
-    next_m = s["mysteries"][i + 1] if i < len(s["mysteries"]) - 1 else None
     if prev_m:
         prev_href, prev_small, prev_lbl = prev_m["slug"] + ".html", "Previous", prev_m["title"]
     else:
         prev_href, prev_small, prev_lbl = up + "index.html", "Back", "The Rosary"
-    if next_m:
-        next_href, next_small, next_lbl = next_m["slug"] + ".html", "Next", next_m["title"]
-        comp_lbl = "Next: " + next_m["title"]
+    if not last:
+        next_m = s["mysteries"][i + 1]
+        next_href, next_small, next_lbl, comp_lbl = next_m["slug"] + ".html", "Next", next_m["title"], "Next: " + next_m["title"]
     else:
-        next_href, next_small, next_lbl = up + "prayers.html#hail-holy-queen", "Finish", "Hail Holy Queen"
-        comp_lbl = "Finish: Hail Holy Queen"
+        next_href, next_small, next_lbl, comp_lbl = "#closing", "Finish", "Closing prayers", "Closing prayers"
     c = m["credit"]
-    open_attr = " open" if i == 0 else ""
-    page = head(f"{m['title']} \u00b7 {s['label']} Mysteries", m["reflection"][:150], up)
+    page = head(f"{m['title']} \u00b7 {s['label']} Mysteries",
+                f"{m['title']} \u2014 sacred art, Scripture, and the prayers of the Rosary.",
+                up, body_class="page-mystery")
     page += topbar(up) + tabs(up, s["key"])
     page += f"""
 <figure>
@@ -133,19 +173,12 @@ def mystery_page(s, i, m):
 
 <p class="eyebrow">{s['label']} Mysteries &middot; {i + 1} of {len(s['mysteries'])}</p>
 <h1>{esc(m['title'])}</h1>
-<p class="meta"><span><b>Scripture</b>{esc(m['scripture'])}</span><span><b>Fruit</b>{esc(m['fruit'])}</span></p>
+<p class="meta"><span><b>Fruit</b>{esc(m['fruit'])}</span></p>
+{scripture_block(m)}
 <p class="reflection">{esc(m['reflection'])}</p>
-
-<details id="opening"{open_attr}>
-<summary>Opening prayers &amp; the Creed</summary>
-<div class="body">
-<p><b>The order.</b> Sign of the Cross &middot; Apostles&rsquo; Creed &middot; Our Father &middot; three Hail Marys (for faith, hope and charity) &middot; Glory Be. Then, for each decade: Our Father &middot; ten Hail Marys &middot; Glory Be &middot; the Fatima prayer. Close with the Hail Holy Queen.</p>
-<p><b>The Apostles&rsquo; Creed.</b> {esc(CREED)}</p>
-</div>
-</details>
-
+{opening_block() if i == 0 else ""}
 <section class="decade" aria-labelledby="dh">
-<h2 id="dh" class="eyebrow" style="margin-top:0">This decade</h2>
+<h2 id="dh" class="eyebrow" style="margin-top:0">Pray this decade</h2>
 <div class="prayer-text"><strong>The Our Father</strong>{esc(OUR_FATHER)}</div>
 <div class="beads" id="beads" role="group" aria-label="Ten Hail Marys — tap a bead to count"></div>
 <p class="dstep"><b>Ten Hail Marys</b> <span class="muted">&mdash; one for each bead, holding the mystery in mind.</span></p>
@@ -155,20 +188,20 @@ def mystery_page(s, i, m):
 <p class="note">Pray at your own pace, with your beads in your hands. Tap a bead as you go &mdash; or simply continue when you have finished the ten.</p>
 <div class="decade-actions"><a class="btn wide primary" href="{next_href}">{esc(comp_lbl)}</a></div>
 <div class="decade-tools">
-<button class="reset" id="startTimer" type="button">Start timer</button>
+<button class="reset" id="startTimer" type="button">Timer</button>
 <span class="timer" id="timer" aria-live="off">0:00</span>
 <button class="reset" id="reset" type="button">Clear</button>
 </div>
 </section>
-
-<div class="nav">
-<a href="{prev_href}"><small>{prev_small}</small>{esc(prev_lbl)}</a>
-<a href="{next_href}"><small>{next_small}</small>{esc(next_lbl)}</a>
-</div>
+{closing_block(up) if last else ""}
+<nav class="pager" aria-label="Move between mysteries">
+<a id="pagerPrev" href="{prev_href}"><small>{prev_small}</small><span>{esc(prev_lbl)}</span></a>
+<a id="pagerNext" href="{next_href}"><small>{next_small}</small><span>{esc(next_lbl)}</span></a>
+</nav>
 """
     page += (f'<div class="footer">Art: {esc(c["artist"])}, <em>{esc(c["work"])}</em>. '
              f'Public domain, via Wikimedia Commons.</div>\n</div>\n'
-             f'<script src="{up}assets/guide.js"></script>\n</body>\n</html>\n')
+             f'<script src="{up}assets/app.js"></script>\n<script src="{up}assets/guide.js"></script>\n</body>\n</html>\n')
     return page
 
 
@@ -182,52 +215,45 @@ def index_page():
 <span class="days">{esc(s['days'])}</span>
 </a>""")
     page = head("The Mysteries of the Rosary",
-                "A quiet, guided meditation through the twenty mysteries of the Rosary, one decade at a time.", "")
-    page += topbar("")
+                "A guided meditation through the twenty mysteries of the Rosary — sacred art, Scripture, and the prayers, one decade at a time.", "")
+    page += topbar("", hub=True)
     page += f"""
 <section class="hero">
 <p class="eyebrow">The Holy Rosary</p>
 <h1>The Mysteries</h1>
-<p>Twenty scenes from the life of Christ, to hold in mind while the beads pass through your fingers. Choose a set, or begin at the Annunciation and go on.</p>
+<p>Twenty scenes from the life of Christ, with sacred art, Scripture, and the prayers &mdash; one decade at a time.</p>
 <div class="actions">
-<a class="btn primary" href="mysteries/annunciation.html">Begin the Rosary</a>
+<a class="btn primary" id="todayBtn" href="mysteries/annunciation.html">Begin the Rosary</a>
 <a class="btn" href="#sets">The Four Sets</a>
 </div>
 </section>
 
-<section class="promises-band">
-<p class="eyebrow">The Rosary</p>
-<h2>The Fifteen Promises</h2>
-<p>What Our Lady is said to have promised to those who pray the Rosary devoutly &mdash; the graces, the protection, and the peace.</p>
-<a class="btn primary" href="promises.html">Read the Fifteen Promises</a>
+<section id="sets">
+<h2 class="section">The four sets</h2>
+<p class="section-sub">Five mysteries in each. The Luminous were added by Pope John Paul II in 2002 and are a proposal, not an obligation.</p>
+<div class="grid">{''.join(cards)}</div>
 </section>
 
 <section id="pray">
 <h2 class="section">How to pray</h2>
-<p class="section-sub">The shape of the Rosary, so you always know what comes next.</p>
-{order_block()}
-<details>
-<summary>The Apostles&rsquo; Creed</summary>
-<div class="body"><p>{esc(CREED)}</p></div>
-</details>
-</section>
-
-<section id="sets">
-<h2 class="section">The four sets</h2>
-<p class="section-sub">Five mysteries in each. The Luminous were added by Pope John Paul II in 2002.</p>
-<div class="grid">{''.join(cards)}</div>
+<p class="section-sub">The Rosary opens with the Creed and three Hail Marys for faith, hope and charity, then five decades of ten, each with the Glory Be and the Fatima prayer. The full words and the order are on the Prayers page.</p>
+<div class="actions" style="justify-content:flex-start">
+<a class="btn" href="prayers.html">The Prayers</a>
+<a class="btn" href="history.html">Where it comes from</a>
+</div>
 </section>
 
 <section>
-<h2 class="section">The prayers</h2>
-<p class="section-sub">All the words you need, in the order you meet them.</p>
+<h2 class="section">The Fifteen Promises</h2>
+<p class="section-sub">A traditional private revelation, to be read with care &mdash; and not before the basics.</p>
 <div class="actions" style="justify-content:flex-start">
-<a class="btn" href="prayers.html">The Prayers</a>
+<a class="btn" href="promises.html">Read the Promises</a>
 </div>
 </section>
 """
     page += ('<div class="footer">Public-domain sacred art, credited on every page. '
-             'Made to be prayed with, not just read.</div>\n</div>\n</body>\n</html>\n')
+             'Made to be prayed with, not just read.</div>\n</div>\n'
+             '<script src="assets/app.js"></script>\n</body>\n</html>\n')
     return page
 
 
@@ -251,28 +277,120 @@ def prayers_page():
     page += f"""
 <p class="eyebrow">The Rosary</p>
 <h1>The Prayers</h1>
-<p class="section-sub">The words, in the order you meet them.</p>
+<p class="section-sub">The words, in the order you meet them. &middot; <a href="history.html">Where the Rosary comes from</a></p>
 {order_block()}
 {blocks}
 """
-    page += '<div class="footer"><a href="index.html">&#8592; The Rosary</a></div>\n</div>\n</body>\n</html>\n'
+    page += '<div class="footer"><a href="index.html">&#8592; The Rosary</a></div>\n</div>\n<script src="assets/app.js"></script>\n</body>\n</html>\n'
     return page
 
 
 def promises_page():
     lis = "".join(f"<li>{esc(p)}</li>" for p in PROMISES)
     page = head("The Fifteen Promises \u00b7 The Rosary",
-                "The traditional Fifteen Promises of the Rosary.", "")
+                "The traditional Fifteen Promises of the Rosary, with their history and limits.", "")
     page += topbar("")
     page += f"""
 <p class="eyebrow">The Rosary</p>
 <h1>The Fifteen Promises</h1>
-<p class="section-sub">Traditionally attributed to Our Lady&rsquo;s words to St Dominic and to Blessed Alan de la Roche. The wording varies between editions; this is the commonly published form.</p>
+<div class="promises-status">
+<p><b>What they are.</b> A traditional private revelation, attributed to Our Lady&rsquo;s words to St Dominic and to Blessed Alan de la Roche. Catholics are free to accept or reject private revelations; they are not part of the deposit of faith.</p>
+<p><b>On the history.</b> Historians — Herbert Thurston and the Bollandists among them — have found no evidence linking St Dominic to the Rosary. The testimony traces to Alan de la Roche (c. 1428&ndash;1475). The Dominic attribution is a pious tradition, not a historical fact, though popes from Leo XIII to Pius XI repeated it.</p>
+<p><b>Two to read carefully.</b> Promise 11 (&ldquo;you shall obtain all you ask&rdquo;) is not a blank cheque: Scripture says we ask &ldquo;according to his will&rdquo; (1 John 5:14), and the Catechism&rsquo;s teaching on prayer (Part Four) holds the same. Promise 15 (&ldquo;a great sign of predestination&rdquo;) must be read against the Council of Trent&rsquo;s condemnation of presumption — no one may presume on heaven. Both are promises made to perseverance, not to presumption.</p>
+</div>
+<p class="section-sub">The wording varies between editions; this is the commonly published form.</p>
 <ol class="promises">{lis}</ol>
 """
     page += ('<div class="footer"><a href="index.html">&#8592; The Rosary</a> &middot; '
-             '<a href="prayers.html">The Prayers</a></div>\n</div>\n</body>\n</html>\n')
+             '<a href="prayers.html">The Prayers</a> &middot; <a href="history.html">Where it comes from</a></div>\n</div>\n'
+             '<script src="assets/app.js"></script>\n</body>\n</html>\n')
     return page
+
+
+def history_page():
+    page = head("Where the Rosary comes from \u00b7 The Mysteries",
+                "A short, honest history of the Rosary — the psalms, the Hail Mary, the mysteries, and the dates that are claimed rather than proved.", "")
+    page += topbar("")
+    page += """
+<p class="eyebrow">The Rosary</p>
+<h1>Where the Rosary comes from</h1>
+<p class="section-sub">A short history, with the dates that matter &mdash; and the ones that are claimed rather than proved.</p>
+
+<div class="history">
+<h2>The roots: 150 psalms, 150 prayers</h2>
+<p>The Rosary grew out of the Liturgy of the Hours. Monks prayed the 150 psalms; lay people who could not read the psalter substituted 150 Our Fathers, counted on cords or beads — the &ldquo;Paternoster&rdquo; beads. The counting string is older than the prayer we now call the Rosary.</p>
+
+<h2>The Hail Mary, in stages</h2>
+<p>The Hail Mary was not said in its present form from the beginning. Its scriptural half comes straight from Luke — the angel&rsquo;s greeting (Luke 1:28) and Elizabeth&rsquo;s (Luke 1:42). The petition (&ldquo;Holy Mary, Mother of God, pray for us sinners&hellip;&rdquo;) was in wide use by the fifteenth century, and Pius V&rsquo;s breviary of 1568 fixed it in the form we know.</p>
+
+<h2>The meditative Rosary</h2>
+<p>The Rosary as a meditation — not just a string of repeated prayers — took shape in the fifteenth century. Dominic of Prussia, a Carthusian, attached a short meditation on the life of Christ to each Hail Mary. Alan de la Roche (c. 1428&ndash;1475) spread the devotion through confraternities. The structure of &ldquo;mysteries&rdquo; is their work, not the apostles&rsquo;.</p>
+
+<h2>Pius V and the fifteen mysteries</h2>
+<p>Pius V&rsquo;s bull <em>Consueverunt Romani Pontifices</em> (1569) standardised the Rosary and its fifteen mysteries — Joyful, Sorrowful and Glorious — and gave the devotion the shape it kept for more than four centuries.</p>
+
+<h2>Lepanto, October, and the feast</h2>
+<p>The naval victory at Lepanto on 7 October 1571 was credited to the Rosary, and gave rise to the feast of Our Lady of the Rosary (7 October). Leo XIII promoted October as the month of the Rosary and wrote repeatedly on it.</p>
+
+<h2>The recent layers</h2>
+<p>The Fatima prayer dates only from 1917. The Luminous Mysteries were added by John Paul II in <em>Rosarium Virginis Mariae</em> (16 October 2002) — a proposal for the Church&rsquo;s freedom, not an obligation. The traditional three sets remain the older and still-valid form.</p>
+
+<h2>The Dominic question</h2>
+<p>The popular story that Our Lady gave the Rosary to St Dominic is not supported by the evidence. The first testimonies come from Alan de la Roche, nearly two centuries after Dominic&rsquo;s death, and Thurston and the Bollandists were sharply critical of Alan&rsquo;s sources. What is certain is the devotion; what is not is the legend.</p>
+
+<p class="note">Dates are the commonly accepted ones; they should be checked against a standard history (Thurston; the <em>Catholic Encyclopedia</em>) before any print use. Sources include John Paul II, <em>Rosarium Virginis Mariae</em> (2002).</p>
+</div>
+"""
+    page += ('<div class="footer"><a href="index.html">&#8592; The Rosary</a> &middot; '
+             '<a href="prayers.html">The Prayers</a> &middot; <a href="promises.html">The Promises</a></div>\n</div>\n'
+             '<script src="assets/app.js"></script>\n</body>\n</html>\n')
+    return page
+
+
+def write_pwa():
+    files = ["./", "./index.html", "./prayers.html", "./promises.html", "./history.html",
+             "./assets/style.css", "./assets/app.js", "./assets/guide.js", "./assets/icon.svg",
+             "./manifest.webmanifest"]
+    for s in sets:
+        for m in s["mysteries"]:
+            files.append(f"./mysteries/{m['slug']}.html")
+            files.append(f"./images/mysteries/{m['slug']}.jpg")
+    version = "rosary-" + datetime.datetime.now().strftime("%Y%m%d%H%M")
+    manifest = {
+        "name": "The Mysteries of the Rosary",
+        "short_name": "The Mysteries",
+        "start_url": "./",
+        "scope": "./",
+        "display": "standalone",
+        "background_color": "#11100f",
+        "theme_color": "#11100f",
+        "icons": [{"src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}],
+    }
+    (D / "manifest.webmanifest").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    file_list = ",\n  ".join(json.dumps(f) for f in files)
+    sw = f"""const CACHE = "{version}";
+const FILES = [
+  {file_list}
+];
+self.addEventListener("install", (e) => {{
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+}});
+self.addEventListener("activate", (e) => {{
+  e.waitUntil(caches.keys().then((keys) =>
+    Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+  ).then(() => self.clients.claim()));
+}});
+self.addEventListener("fetch", (e) => {{
+  if (e.request.method !== "GET") return;
+  e.respondWith(
+    caches.match(e.request).then((hit) => hit || fetch(e.request).then((resp) => {{
+      if (resp && resp.ok) {{ const copy = resp.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }}
+      return resp;
+    }}).catch(() => caches.match("./index.html")))
+  );
+}});
+"""
+    (D / "sw.js").write_text(sw, encoding="utf-8")
 
 
 def main():
@@ -285,7 +403,9 @@ def main():
     (D / "index.html").write_text(index_page(), encoding="utf-8")
     (D / "prayers.html").write_text(prayers_page(), encoding="utf-8")
     (D / "promises.html").write_text(promises_page(), encoding="utf-8")
-    print(f"generated: index.html, prayers.html, promises.html, {n} mystery pages")
+    (D / "history.html").write_text(history_page(), encoding="utf-8")
+    write_pwa()
+    print(f"generated: index, prayers, promises, history, {n} mystery pages, manifest + sw.js")
 
 
 if __name__ == "__main__":

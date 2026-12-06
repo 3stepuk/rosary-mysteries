@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Descent of the Holy Spirit · Glorious Mysteries</title>
-<meta name="description" content="A locked room of frightened disciples becomes, in an instant, a room of people bold enough to speak to crowds in languages they never learned. Fear do">
+<meta name="description" content="The Descent of the Holy Spirit — sacred art, Scripture, and the prayers of the Rosary.">
+<meta name="theme-color" content="#11100f">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
+<body data-sw="../sw.js" class="page-mystery">
 <div class="wrap">
 <div class="top"><a href="../index.html">&#8592; The Rosary</a><a href="../prayers.html">Prayers</a></div>
 <nav class="sets" aria-label="The four sets of mysteries"><a href="annunciation.html">Joyful</a><a href="agony.html">Sorrowful</a><a href="resurrection.html" aria-current="page">Glorious</a><a href="baptism.html">Luminous</a></nav>
@@ -22,19 +26,15 @@
 
 <p class="eyebrow">Glorious Mysteries &middot; 3 of 5</p>
 <h1>The Descent of the Holy Spirit</h1>
-<p class="meta"><span><b>Scripture</b>Acts 2:1–4</span><span><b>Fruit</b>Wisdom &amp; Zeal for Souls</span></p>
+<p class="meta"><span><b>Fruit</b>Wisdom &amp; Zeal for Souls</span></p>
+<div class="scripture">
+<p class="scripture-ref">Acts 2:1–4 <span class="trans">Douay-Rheims</span></p>
+<p class="scripture-text">And when the days of the Pentecost were accomplished, they were all together in one place: And suddenly there came a sound from heaven, as of a mighty wind coming: and it filled the whole house where they were sitting. And there appeared to them parted tongues, as it were of fire: and it sat upon every one of them. And they were all filled with the Holy Ghost: and they began to speak with divers tongues, according as the Holy Ghost gave them to speak.</p>
+</div>
 <p class="reflection">A locked room of frightened disciples becomes, in an instant, a room of people bold enough to speak to crowds in languages they never learned. Fear does not get the last word.</p>
 
-<details id="opening">
-<summary>Opening prayers &amp; the Creed</summary>
-<div class="body">
-<p><b>The order.</b> Sign of the Cross &middot; Apostles&rsquo; Creed &middot; Our Father &middot; three Hail Marys (for faith, hope and charity) &middot; Glory Be. Then, for each decade: Our Father &middot; ten Hail Marys &middot; Glory Be &middot; the Fatima prayer. Close with the Hail Holy Queen.</p>
-<p><b>The Apostles&rsquo; Creed.</b> I believe in God, the Father almighty, Creator of heaven and earth, and in Jesus Christ, his only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died, and was buried; he descended into hell; on the third day he rose again from the dead; he ascended into heaven, and is seated at the right hand of God the Father almighty; from there he will come to judge the living and the dead. I believe in the Holy Spirit, the holy catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.</p>
-</div>
-</details>
-
 <section class="decade" aria-labelledby="dh">
-<h2 id="dh" class="eyebrow" style="margin-top:0">This decade</h2>
+<h2 id="dh" class="eyebrow" style="margin-top:0">Pray this decade</h2>
 <div class="prayer-text"><strong>The Our Father</strong>Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen.</div>
 <div class="beads" id="beads" role="group" aria-label="Ten Hail Marys — tap a bead to count"></div>
 <p class="dstep"><b>Ten Hail Marys</b> <span class="muted">&mdash; one for each bead, holding the mystery in mind.</span></p>
@@ -44,18 +44,19 @@
 <p class="note">Pray at your own pace, with your beads in your hands. Tap a bead as you go &mdash; or simply continue when you have finished the ten.</p>
 <div class="decade-actions"><a class="btn wide primary" href="assumption.html">Next: The Assumption of Mary</a></div>
 <div class="decade-tools">
-<button class="reset" id="startTimer" type="button">Start timer</button>
+<button class="reset" id="startTimer" type="button">Timer</button>
 <span class="timer" id="timer" aria-live="off">0:00</span>
 <button class="reset" id="reset" type="button">Clear</button>
 </div>
 </section>
 
-<div class="nav">
-<a href="ascension.html"><small>Previous</small>The Ascension</a>
-<a href="assumption.html"><small>Next</small>The Assumption of Mary</a>
-</div>
+<nav class="pager" aria-label="Move between mysteries">
+<a id="pagerPrev" href="ascension.html"><small>Previous</small><span>The Ascension</span></a>
+<a id="pagerNext" href="assumption.html"><small>Next</small><span>The Assumption of Mary</span></a>
+</nav>
 <div class="footer">Art: El Greco, <em>Pentecost</em>. Public domain, via Wikimedia Commons.</div>
 </div>
+<script src="../assets/app.js"></script>
 <script src="../assets/guide.js"></script>
 </body>
 </html>

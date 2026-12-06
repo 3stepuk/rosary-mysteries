@@ -4,55 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Mysteries of the Rosary</title>
-<meta name="description" content="A quiet, guided meditation through the twenty mysteries of the Rosary, one decade at a time.">
+<meta name="description" content="A guided meditation through the twenty mysteries of the Rosary — sacred art, Scripture, and the prayers, one decade at a time.">
+<meta name="theme-color" content="#11100f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-sw="sw.js" class="">
 <div class="wrap">
-<div class="top"><a href="index.html">&#8592; The Rosary</a><a href="prayers.html">Prayers</a></div>
+<div class="top"><a href="#sets">The Four Sets</a><a href="prayers.html">Prayers</a></div>
 
 <section class="hero">
 <p class="eyebrow">The Holy Rosary</p>
 <h1>The Mysteries</h1>
-<p>Twenty scenes from the life of Christ, to hold in mind while the beads pass through your fingers. Choose a set, or begin at the Annunciation and go on.</p>
+<p>Twenty scenes from the life of Christ, with sacred art, Scripture, and the prayers &mdash; one decade at a time.</p>
 <div class="actions">
-<a class="btn primary" href="mysteries/annunciation.html">Begin the Rosary</a>
+<a class="btn primary" id="todayBtn" href="mysteries/annunciation.html">Begin the Rosary</a>
 <a class="btn" href="#sets">The Four Sets</a>
 </div>
 </section>
 
-<section class="promises-band">
-<p class="eyebrow">The Rosary</p>
-<h2>The Fifteen Promises</h2>
-<p>What Our Lady is said to have promised to those who pray the Rosary devoutly &mdash; the graces, the protection, and the peace.</p>
-<a class="btn primary" href="promises.html">Read the Fifteen Promises</a>
-</section>
-
-<section id="pray">
-<h2 class="section">How to pray</h2>
-<p class="section-sub">The shape of the Rosary, so you always know what comes next.</p>
-<div class="order">
-<h2>How to pray the Rosary</h2>
-<ol>
-<li><b>Opening:</b> Sign of the Cross &middot; Apostles&rsquo; Creed &middot; Our Father &middot; three Hail Marys (for faith, hope and charity) &middot; Glory Be.</li>
-<li><b>Each decade:</b> announce the mystery &middot; Our Father &middot; ten Hail Marys (meditating on the mystery) &middot; <b>Glory Be</b> &middot; the <b>Fatima prayer</b>.</li>
-<li><b>Closing:</b> Hail Holy Queen &middot; the closing prayer &middot; Sign of the Cross.</li>
-</ol>
-<p class="note">The Glory Be is said after the opening three Hail Marys, and again after the ten Hail Marys of every decade. The Fatima prayer follows the Glory Be at the end of each decade.</p>
-</div>
-
-<details>
-<summary>The Apostles&rsquo; Creed</summary>
-<div class="body"><p>I believe in God, the Father almighty, Creator of heaven and earth, and in Jesus Christ, his only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died, and was buried; he descended into hell; on the third day he rose again from the dead; he ascended into heaven, and is seated at the right hand of God the Father almighty; from there he will come to judge the living and the dead. I believe in the Holy Spirit, the holy catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.</p></div>
-</details>
-</section>
-
 <section id="sets">
 <h2 class="section">The four sets</h2>
-<p class="section-sub">Five mysteries in each. The Luminous were added by Pope John Paul II in 2002.</p>
+<p class="section-sub">Five mysteries in each. The Luminous were added by Pope John Paul II in 2002 and are a proposal, not an obligation.</p>
 <div class="grid"><a class="card" href="mysteries/annunciation.html">
 <h3>Joyful</h3>
 <p>Meditations on the Incarnation, humble beginnings, and hidden life of Jesus Christ.</p>
@@ -72,14 +50,24 @@
 </a></div>
 </section>
 
-<section>
-<h2 class="section">The prayers</h2>
-<p class="section-sub">All the words you need, in the order you meet them.</p>
+<section id="pray">
+<h2 class="section">How to pray</h2>
+<p class="section-sub">The Rosary opens with the Creed and three Hail Marys for faith, hope and charity, then five decades of ten, each with the Glory Be and the Fatima prayer. The full words and the order are on the Prayers page.</p>
 <div class="actions" style="justify-content:flex-start">
 <a class="btn" href="prayers.html">The Prayers</a>
+<a class="btn" href="history.html">Where it comes from</a>
+</div>
+</section>
+
+<section>
+<h2 class="section">The Fifteen Promises</h2>
+<p class="section-sub">A traditional private revelation, to be read with care &mdash; and not before the basics.</p>
+<div class="actions" style="justify-content:flex-start">
+<a class="btn" href="promises.html">Read the Promises</a>
 </div>
 </section>
 <div class="footer">Public-domain sacred art, credited on every page. Made to be prayed with, not just read.</div>
 </div>
+<script src="assets/app.js"></script>
 </body>
 </html>

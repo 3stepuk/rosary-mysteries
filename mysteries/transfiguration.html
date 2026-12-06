@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Transfiguration · Luminous Mysteries</title>
-<meta name="description" content="For a moment on a mountain, three friends see Jesus as he truly is — light breaking through the ordinary shape they'd gotten used to. Then it passes, ">
+<meta name="description" content="The Transfiguration — sacred art, Scripture, and the prayers of the Rosary.">
+<meta name="theme-color" content="#11100f">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
+<body data-sw="../sw.js" class="page-mystery">
 <div class="wrap">
 <div class="top"><a href="../index.html">&#8592; The Rosary</a><a href="../prayers.html">Prayers</a></div>
 <nav class="sets" aria-label="The four sets of mysteries"><a href="annunciation.html">Joyful</a><a href="agony.html">Sorrowful</a><a href="resurrection.html">Glorious</a><a href="baptism.html" aria-current="page">Luminous</a></nav>
@@ -22,19 +26,15 @@
 
 <p class="eyebrow">Luminous Mysteries &middot; 4 of 5</p>
 <h1>The Transfiguration</h1>
-<p class="meta"><span><b>Scripture</b>Matthew 17:1–8</span><span><b>Fruit</b>Desire for Holiness</span></p>
+<p class="meta"><span><b>Fruit</b>Desire for Holiness</span></p>
+<div class="scripture">
+<p class="scripture-ref">Matthew 17:1–8 <span class="trans">Douay-Rheims</span></p>
+<p class="scripture-text">And after six days Jesus taketh unto him Peter and James, and John his brother, and bringeth them up into a high mountain apart: And he was transfigured before them. And his face did shine as the sun: and his garments became white as snow. And behold there appeared to them Moses and Elias talking with him. And Peter answering, said to Jesus: Lord, it is good for us to be here: if thou wilt, let us make here three tabernacles, one for thee, and one for Moses, and one for Elias. And as he was yet speaking, behold a bright cloud overshadowed them. And lo a voice out of the cloud, saying: This is my beloved Son, in whom I am well pleased: hear ye him. And the disciples hearing fell upon their face, and were very much afraid. And Jesus came and touched them: and said to them: Arise, and fear not. And they lifting up their eyes, saw no one, but only Jesus.</p>
+</div>
 <p class="reflection">For a moment on a mountain, three friends see Jesus as he truly is — light breaking through the ordinary shape they'd gotten used to. Then it passes, and they walk back down.</p>
 
-<details id="opening">
-<summary>Opening prayers &amp; the Creed</summary>
-<div class="body">
-<p><b>The order.</b> Sign of the Cross &middot; Apostles&rsquo; Creed &middot; Our Father &middot; three Hail Marys (for faith, hope and charity) &middot; Glory Be. Then, for each decade: Our Father &middot; ten Hail Marys &middot; Glory Be &middot; the Fatima prayer. Close with the Hail Holy Queen.</p>
-<p><b>The Apostles&rsquo; Creed.</b> I believe in God, the Father almighty, Creator of heaven and earth, and in Jesus Christ, his only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died, and was buried; he descended into hell; on the third day he rose again from the dead; he ascended into heaven, and is seated at the right hand of God the Father almighty; from there he will come to judge the living and the dead. I believe in the Holy Spirit, the holy catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.</p>
-</div>
-</details>
-
 <section class="decade" aria-labelledby="dh">
-<h2 id="dh" class="eyebrow" style="margin-top:0">This decade</h2>
+<h2 id="dh" class="eyebrow" style="margin-top:0">Pray this decade</h2>
 <div class="prayer-text"><strong>The Our Father</strong>Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen.</div>
 <div class="beads" id="beads" role="group" aria-label="Ten Hail Marys — tap a bead to count"></div>
 <p class="dstep"><b>Ten Hail Marys</b> <span class="muted">&mdash; one for each bead, holding the mystery in mind.</span></p>
@@ -44,18 +44,19 @@
 <p class="note">Pray at your own pace, with your beads in your hands. Tap a bead as you go &mdash; or simply continue when you have finished the ten.</p>
 <div class="decade-actions"><a class="btn wide primary" href="institution.html">Next: The Institution of the Eucharist</a></div>
 <div class="decade-tools">
-<button class="reset" id="startTimer" type="button">Start timer</button>
+<button class="reset" id="startTimer" type="button">Timer</button>
 <span class="timer" id="timer" aria-live="off">0:00</span>
 <button class="reset" id="reset" type="button">Clear</button>
 </div>
 </section>
 
-<div class="nav">
-<a href="proclamation.html"><small>Previous</small>The Proclamation of the Kingdom</a>
-<a href="institution.html"><small>Next</small>The Institution of the Eucharist</a>
-</div>
+<nav class="pager" aria-label="Move between mysteries">
+<a id="pagerPrev" href="proclamation.html"><small>Previous</small><span>The Proclamation of the Kingdom</span></a>
+<a id="pagerNext" href="institution.html"><small>Next</small><span>The Institution of the Eucharist</span></a>
+</nav>
 <div class="footer">Art: Raphael, <em>The Transfiguration</em>. Public domain, via Wikimedia Commons.</div>
 </div>
+<script src="../assets/app.js"></script>
 <script src="../assets/guide.js"></script>
 </body>
 </html>
