@@ -125,6 +125,7 @@ def opening_block():
 <summary>Opening prayers &amp; the Creed</summary>
 <div class="body">
 <p><b>The order.</b> Sign of the Cross &middot; Apostles&rsquo; Creed &middot; Our Father &middot; three Hail Marys (for faith, hope and charity) &middot; Glory Be. Then, for each decade: Our Father &middot; ten Hail Marys &middot; Glory Be &middot; the Fatima prayer.</p>
+<p><b>The Sign of the Cross.</b> {esc(SIGN)}</p>
 <p><b>The Apostles&rsquo; Creed.</b> {esc(CREED)}</p>
 </div>
 </details>"""
@@ -133,7 +134,8 @@ def opening_block():
 def closing_block(up):
     return f"""<section class="closing" id="closing">
 <h2 class="eyebrow">Closing prayers</h2>
-<div class="prayer-text"><strong>The Hail Holy Queen</strong>{esc(HAIL_HOLY_QUEEN)}</div>
+<div class="prayer-text"><strong>The Hail Holy Queen</strong>
+{esc(HAIL_HOLY_QUEEN)}</div>
 <p class="versicle"><span class="v">V.</span> {HHR_V} <span class="v">R.</span> {HHR_R}</p>
 <div class="prayer-text"><strong>The Closing Prayer</strong>{esc(CLOSING)}</div>
 <p class="note">Then the Sign of the Cross.</p>
@@ -161,34 +163,37 @@ def mystery_page(s, i, m):
         next_href, next_small, next_lbl, comp_lbl = "#closing", "Finish", "Closing prayers", "Closing prayers"
     c = m["credit"]
     page = head(f"{m['title']} \u00b7 {s['label']} Mysteries",
-                f"{m['title']} \u2014 sacred art, Scripture, and the prayers of the Rosary.",
+                f"{m['title']}: {m['scripture']} \u2014 sacred art, a short meditation, and the prayers of the Rosary.",
                 up, body_class="page-mystery")
     page += topbar(up) + tabs(up, s["key"])
     page += f"""
 <div class="mystery-layout">
 <div class="mystery-art">
 <figure>
-<div class="stage"><img src="{up}images/mysteries/{slug}.jpg" alt="{esc(c['artist'] + ', ' + c['work'])}" width="{m['dimensions']['w']}" height="{m['dimensions']['h']}" loading="eager"></div>
+<div class="stage"><img src="{up}images/mysteries/{slug}.jpg" alt="{esc(m.get('alt') or (c['artist'] + ', ' + c['work']))}" width="{m['dimensions']['w']}" height="{m['dimensions']['h']}" loading="eager"></div>
 <figcaption class="credit">{esc(c['artist'])}, <em>{esc(c['work'])}</em>, {esc(c['date'])}. Public domain. <a href="{c['source']}">Source</a></figcaption>
 </figure>
 </div>
 <div class="mystery-body">
 <p class="eyebrow">{s['label']} Mysteries &middot; {i + 1} of {len(s['mysteries'])}</p>
 <h1>{esc(m['title'])}</h1>
-<p class="meta"><span><b>Fruit</b>{esc(m['fruit'])}</span></p>
-{scripture_block(m)}
+<p class="meta"><span><b>Fruit</b> {esc(m['fruit'])}</span></p>
 <p class="reflection">{esc(m['reflection'])}</p>
+{scripture_block(m)}
 {opening_block() if i == 0 else ""}
 <section class="decade" aria-labelledby="dh">
 <h2 id="dh" class="eyebrow" style="margin-top:0">Pray this decade</h2>
-<div class="prayer-text"><strong>The Our Father</strong>{esc(OUR_FATHER)}</div>
+<div class="prayer-text"><strong>The Our Father</strong>
+{esc(OUR_FATHER)}</div>
 <div class="beads" id="beads" role="group" aria-label="Ten Hail Marys — tap a bead to count"></div>
 <p class="dstep"><b>Ten Hail Marys</b> <span class="muted">&mdash; one for each bead, holding the mystery in mind.</span></p>
-<div class="prayer-text"><strong>The Hail Mary</strong>{esc(HAIL_MARY)}</div>
-<div class="prayer-text"><strong>The Glory Be</strong>{esc(GLORY)}</div>
-<div class="prayer-text"><strong>The Fatima Prayer</strong>{esc(FATIMA)}</div>
-<p class="note">Pray at your own pace, with your beads in your hands. Tap a bead as you go &mdash; or simply continue when you have finished the ten.</p>
-<div class="decade-actions"><a class="btn wide primary" href="{next_href}">{esc(comp_lbl)}</a></div>
+<div class="prayer-text"><strong>The Hail Mary</strong>
+{esc(HAIL_MARY)}</div>
+<div class="prayer-text"><strong>The Glory Be</strong>
+{esc(GLORY)}</div>
+<div class="prayer-text"><strong>The Fatima Prayer</strong>
+{esc(FATIMA)}</div>
+<p class="note">Hold your beads and pray at your own pace &mdash; or, if you are praying without them, tap the counter above as you go.</p>
 <div class="decade-tools">
 <button class="reset" id="startTimer" type="button">Timer</button>
 <span class="timer" id="timer" aria-live="off">0:00</span>
@@ -199,8 +204,10 @@ def mystery_page(s, i, m):
 </div>
 </div>
 <nav class="pager" aria-label="Move between mysteries">
-<a id="pagerPrev" href="{prev_href}"><small>{prev_small}</small><span>{esc(prev_lbl)}</span></a>
-<a id="pagerNext" href="{next_href}"><small>{next_small}</small><span>{esc(next_lbl)}</span></a>
+<a id="pagerPrev" href="{prev_href}"><small>{prev_small}</small>
+<span>{esc(prev_lbl)}</span></a>
+<a id="pagerNext" href="{next_href}"><small>{next_small}</small>
+<span>{esc(next_lbl)}</span></a>
 </nav>
 """
     page += (f'<div class="footer">Art: {esc(c["artist"])}, <em>{esc(c["work"])}</em>. '

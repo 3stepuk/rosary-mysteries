@@ -135,3 +135,5 @@ body.page-mystery .wrap{max-width:72rem}
   .mystery-art{position:sticky;top:1rem}
   .mystery-art .stage{height:min(72vh,36rem)}
 }
+
+.pager a small{display:block}
